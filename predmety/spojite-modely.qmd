@@ -1,0 +1,25 @@
+---
+title: "Spojité deterministické modely"
+subtitle: "Připravuje se – ukázka, jak se do repozitáře přidá další předmět"
+title-block-banner: true
+toc: true
+listing:
+  id: materialy-predmetu
+  contents: "../materialy/*/index.qmd"
+  template: ../_templates/katalog.ejs
+  sort: "title"
+  include:
+    predmety: "Spojité modely"
+---
+
+## O předmětu
+
+Modely popsané obyčejnými diferenciálními rovnicemi. Mnoho témat je společných s předmětem
+[M8230 Diskrétní deterministické modely](m8230.qmd) – rovnovážné stavy, stabilita, bifurkace, chaos –
+mění se jen to, jak měříme čas. Proto se materiály neduplikují: jeden materiál může patřit k více předmětům
+a filtr **Čas: diskrétní / spojitý** v [katalogu](../katalog.qmd) je od sebe odliší.
+
+## Materiály
+
+::: {#materialy-predmetu}
+:::

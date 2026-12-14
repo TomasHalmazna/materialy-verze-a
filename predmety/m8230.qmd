@@ -1,0 +1,39 @@
+---
+title: "M8230 Diskrétní deterministické modely"
+subtitle: "Přírodovědecká fakulta MU · *doplnit semestr, rozsah a vyučující podle IS MU*"
+title-block-banner: true
+toc: true
+listing:
+  id: materialy-predmetu
+  contents: "../materialy/*/index.qmd"
+  template: ../_templates/katalog.ejs
+  sort: "title"
+  include:
+    predmety: "M8230"
+---
+
+## O předmětu
+
+Předmět se věnuje matematickým modelům, ve kterých se stav systému mění v diskrétních časových krocích –
+typicky populace v po sobě jdoucích sezónách, splátky úvěru nebo numerická schémata.
+Studující se naučí sestavit a analyzovat diferenční rovnice, určit rovnovážné stavy a jejich stabilitu
+a poznají, jak i jednoduchý nelineární model může vést ke složitému (chaotickému) chování.
+
+*Ukázkový text – nahradit anotací z IS MU.*
+
+## Osnova
+
+| Týden | Obsah | Téma |
+|---|---|---|
+| 1–2 | Lineární diferenční rovnice 1. a 2. řádu | [Diferenční rovnice](../katalog.html?tema=Diferenční%20rovnice) |
+| 3–4 | Systémy lineárních rovnic, maticové modely | [Lineární systémy](../katalog.html?tema=Lineární%20systémy) |
+| 5 | Leslieho model, Perronova–Frobeniova věta | [Populační modely](../katalog.html?tema=Populační%20modely) |
+| 6–7 | Nelineární modely: logistický, Rickerův, Bevertonův–Holtův | [Pevné body a stabilita](../katalog.html?tema=Pevné%20body%20a%20stabilita) |
+| 8 | Periodické body a cykly | [Periodické orbity](../katalog.html?tema=Periodické%20orbity) |
+| 9–10 | Bifurkace jednoparametrických systémů | [Bifurkace](../katalog.html?tema=Bifurkace) |
+| 11–12 | Chaos v diskrétních modelech | [Chaos](../katalog.html?tema=Chaos) |
+
+## Materiály
+
+::: {#materialy-predmetu}
+:::

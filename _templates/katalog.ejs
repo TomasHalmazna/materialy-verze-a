@@ -1,0 +1,137 @@
+```{=html}
+<%
+  const asList = (v) => v == null ? [] : (Array.isArray(v) ? v : [v]).map(String);
+  const enc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+%>
+<div class="katalog" data-katalog>
+  <div class="katalog-controls">
+    <input type="search" class="form-control katalog-search" placeholder="Hledat v názvech a popisech…" aria-label="Hledat v materiálech">
+    <div class="katalog-facets"></div>
+    <div class="katalog-status">
+      <span class="katalog-count" aria-live="polite"></span>
+      <button class="btn btn-sm btn-outline-secondary katalog-reset" type="button" hidden>Zrušit filtry</button>
+    </div>
+  </div>
+  <div class="katalog-grid">
+<% for (const item of items) {
+     const predmety = asList(item.predmety), temata = asList(item.temata),
+           typ = asList(item.typ), cas = asList(item.cas);
+%>
+    <article class="mat-card"
+      data-predmet="<%= predmety.join('|') %>" data-tema="<%= temata.join('|') %>"
+      data-typ="<%= typ.join('|') %>" data-cas="<%= cas.join('|') %>"
+      data-text="<%= (item.title + ' ' + (item.description || '') + ' ' + temata.join(' ')).toLowerCase() %>">
+      <a class="mat-card-link" href="<%- item.path %>">
+        <% if (item.image) { %><img class="mat-card-img" src="<%- item.image %>" alt="" loading="lazy"><% } %>
+        <div class="mat-card-body">
+          <div class="mat-card-badges">
+            <% for (const p of predmety) { %><span class="mm-chip mm-predmet"><%= p %></span><% } %>
+            <% for (const t of typ) { %><span class="mm-chip mm-typ"><%= t %></span><% } %>
+          </div>
+          <h3 class="mat-card-title"><%= item.title %></h3>
+          <% if (item.description) { %><p class="mat-card-desc"><%= item.description %></p><% } %>
+          <div class="mat-card-temata">
+            <% for (const t of temata) { %><span class="mm-chip mm-tema"><%= t %></span><% } %>
+            <% for (const c of cas) { %><span class="mm-chip mm-cas">čas: <%= c.toLowerCase() %></span><% } %>
+          </div>
+        </div>
+      </a>
+    </article>
+<% } %>
+  </div>
+  <p class="katalog-empty" hidden>Zvoleným filtrům neodpovídá žádný materiál.</p>
+</div>
+
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  if (!root || !root.matches("[data-katalog]")) return;
+  const GROUPS = [
+    { key: "predmet", label: "Předmět" },
+    { key: "tema", label: "Téma" },
+    { key: "typ", label: "Typ materiálu" },
+    { key: "cas", label: "Čas" },
+  ];
+  const cards = [...root.querySelectorAll(".mat-card")];
+  const search = root.querySelector(".katalog-search");
+  const facets = root.querySelector(".katalog-facets");
+  const countEl = root.querySelector(".katalog-count");
+  const resetBtn = root.querySelector(".katalog-reset");
+  const emptyEl = root.querySelector(".katalog-empty");
+  const values = (card, key) => (card.dataset[key] || "").split("|").filter(Boolean);
+
+  const params = new URLSearchParams(location.search);
+  const state = Object.fromEntries(GROUPS.map((g) => [g.key, new Set(params.getAll(g.key))]));
+  search.value = params.get("q") || "";
+
+  const buttons = {};
+  for (const g of GROUPS) {
+    const all = [...new Set(cards.flatMap((c) => values(c, g.key)))].sort((a, b) => a.localeCompare(b, "cs"));
+    if (all.length < 2 && state[g.key].size === 0) continue;
+    const box = document.createElement("fieldset");
+    box.className = "katalog-facet";
+    const legend = document.createElement("legend");
+    legend.textContent = g.label;
+    box.appendChild(legend);
+    buttons[g.key] = {};
+    for (const v of all) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "facet-btn facet-" + g.key;
+      b.dataset.value = v;
+      b.innerHTML = '<span class="facet-label"></span> <span class="facet-count"></span>';
+      b.querySelector(".facet-label").textContent = v;
+      b.addEventListener("click", () => {
+        state[g.key].has(v) ? state[g.key].delete(v) : state[g.key].add(v);
+        update();
+      });
+      box.appendChild(b);
+      buttons[g.key][v] = b;
+    }
+    facets.appendChild(box);
+  }
+
+  // V rámci jedné skupiny platí NEBO, mezi skupinami A ZÁROVEŇ.
+  const matches = (card, skip) => {
+    const q = search.value.trim().toLowerCase();
+    if (q && !q.split(/\s+/).every((w) => card.dataset.text.includes(w))) return false;
+    return GROUPS.every((g) => g.key === skip || state[g.key].size === 0 ||
+      values(card, g.key).some((v) => state[g.key].has(v)));
+  };
+
+  function update() {
+    let shown = 0;
+    for (const c of cards) {
+      const ok = matches(c);
+      c.hidden = !ok;
+      shown += ok;
+    }
+    for (const g of GROUPS) {
+      for (const [v, b] of Object.entries(buttons[g.key] || {})) {
+        const n = cards.filter((c) => matches(c, g.key) && values(c, g.key).includes(v)).length;
+        b.querySelector(".facet-count").textContent = n;
+        b.setAttribute("aria-pressed", state[g.key].has(v));
+        b.disabled = n === 0 && !state[g.key].has(v);
+      }
+    }
+    const active = search.value.trim() !== "" || GROUPS.some((g) => state[g.key].size > 0);
+    countEl.textContent = "Zobrazeno " + shown + " z " + cards.length + " materiálů";
+    resetBtn.hidden = !active;
+    emptyEl.hidden = shown > 0;
+
+    const p = new URLSearchParams();
+    if (search.value.trim()) p.set("q", search.value.trim());
+    for (const g of GROUPS) for (const v of state[g.key]) p.append(g.key, v);
+    history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
+  }
+
+  search.addEventListener("input", update);
+  resetBtn.addEventListener("click", () => {
+    search.value = "";
+    GROUPS.forEach((g) => state[g.key].clear());
+    update();
+  });
+  update();
+})();
+</script>
+```

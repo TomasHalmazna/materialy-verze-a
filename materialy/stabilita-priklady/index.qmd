@@ -1,0 +1,78 @@
+---
+title: "Sbírka příkladů: stabilita pevných bodů"
+description: "Řešené příklady na hledání pevných bodů a cyklů jednorozměrných zobrazení a určování jejich stability, včetně neutrálního případu. Řešení lze rozbalit; k dispozici i jako PDF."
+image: nahled.png
+predmety: [M8230, M9BCF]
+temata: [Pevné body a stabilita, Periodické orbity, Bifurkace]
+typ: [Příklady, PDF]
+cas: [Diskrétní]
+uroven: Základní
+ke-stazeni:
+  - soubor: index.pdf
+    popis: "PDF verze (A4)"
+format:
+  html:
+    format-links: false
+  typst:
+    papersize: a4
+    toc: false
+---
+
+Připomenutí: pevný bod $x^*$ zobrazení $f$ (tj. $f(x^*) = x^*$) je **asymptoticky stabilní**, pokud $|f'(x^*)| < 1$,
+a **nestabilní**, pokud $|f'(x^*)| > 1$. Případ $|f'(x^*)| = 1$ (neutrální) je nutné vyšetřit jinak.
+
+### Příklad 1 – Bevertonův–Holtův model
+
+Najděte pevné body zobrazení $f(x) = \dfrac{2x}{1 + x}$, $x \ge 0$, a určete jejich stabilitu.
+
+::: {.callout-tip collapse="true"}
+## Řešení
+$x = \frac{2x}{1+x} \iff x^2 - x = 0$, tedy $x^* \in \{0, 1\}$. Derivace $f'(x) = \frac{2}{(1+x)^2}$ dává
+$f'(0) = 2$ (nestabilní) a $f'(1) = \frac12$ (asymptoticky stabilní).
+:::
+
+### Příklad 2 – Rickerův model
+
+Pro $f(x) = x\,e^{r(1 - x)}$, $r > 0$, určete, pro která $r$ je kladný pevný bod stabilní. Co se děje při $r = 2$?
+
+::: {.callout-tip collapse="true"}
+## Řešení
+Pevné body jsou $0$ a $1$. Platí $f'(x) = e^{r(1-x)}(1 - r x)$, takže $f'(0) = e^r > 1$ a $f'(1) = 1 - r$.
+Bod $x^* = 1$ je stabilní pro $|1 - r| < 1 \iff 0 < r < 2$. Při $r = 2$ je $f'(1) = -1$:
+nastává **bifurkace zdvojení periody** a vzniká cyklus periody 2.
+:::
+
+### Příklad 3 – superstabilní pevný bod
+
+Určete pevné body zobrazení $f(x) = x^3$ a jejich stabilitu.
+
+::: {.callout-tip collapse="true"}
+## Řešení
+$x^3 = x$ dává $x^* \in \{-1, 0, 1\}$, $f'(x) = 3x^2$. Bod $0$ je stabilní s $f'(0) = 0$ (tzv. superstabilní –
+konvergence je kvadratická), body $\pm 1$ jsou nestabilní ($f'(\pm 1) = 3$).
+:::
+
+### Příklad 4 – neutrální případ
+
+Rozhodněte o stabilitě pevného bodu $0$ zobrazení $f(x) = x - x^3$.
+
+::: {.callout-tip collapse="true"}
+## Řešení
+$f'(0) = 1$, linearizace tedy nerozhodne. Pro $0 < |x| < \sqrt 2$ ale platí
+$|f(x)| = |x|\,|1 - x^2| < |x|$, posloupnost $|x_n|$ je tedy klesající a omezená zdola. Její limita $L \in [0, \sqrt 2)$
+splňuje $L = L\,|1 - L^2|$, odkud $L = 0$. Pevný bod je asymptoticky stabilní, konvergence je však pouze polynomiální (pomalá).
+:::
+
+### Příklad 5 – cyklus periody 2 logistického zobrazení
+
+Pro $f(x) = r x (1 - x)$ a $r > 3$ najděte cyklus periody 2 a určete, kdy je stabilní.
+
+::: {.callout-tip collapse="true"}
+## Řešení
+Body cyklu $\{p, q\}$ jsou kořeny $r^2 x^2 - r(r+1)x + (r+1) = 0$, tj. $p + q = \frac{r+1}{r}$, $pq = \frac{r+1}{r^2}$.
+Cyklus je stabilní, pokud $|(f^2)'(p)| = |f'(p) f'(q)| < 1$. Výpočtem
+$$
+f'(p) f'(q) = r^2 (1 - 2p)(1 - 2q) = r^2 - 2r(r+1) + 4(r+1) = -r^2 + 2r + 4 .
+$$
+Podmínka $-1 < -r^2 + 2r + 4 < 1$ vede na $3 < r < 1 + \sqrt 6 \approx 3{,}449$.
+:::

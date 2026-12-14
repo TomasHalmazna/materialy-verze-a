@@ -1,0 +1,12 @@
+# Varianta pro GitLab Pages (např. fakultní GitLab, pokud má Pages povolené).
+# Výsledný web bude na adrese, kterou GitLab ukáže v Deploy → Pages.
+pages:
+  image: ghcr.io/quarto-dev/quarto:1.11.9
+  script:
+    - quarto render
+    - mv _site public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,96 @@
+---
+title: "Lineární diferenční rovnice 1. a 2. řádu"
+description: "Výklad s řešenými příklady: explicitní řešení, charakteristická rovnice, Binetův vzorec a podmínky stability. K dispozici i jako PDF."
+image: nahled.png
+predmety: [M8230]
+temata: [Diferenční rovnice, Lineární systémy, Pevné body a stabilita]
+typ: [Výklad, PDF]
+cas: [Diskrétní]
+uroven: Základní
+ke-stazeni:
+  - soubor: index.pdf
+    popis: "PDF verze (A4)"
+format:
+  html:
+    format-links: false
+  typst:
+    papersize: a4
+    toc: false
+    section-numbering: "1."
+---
+
+## Rovnice prvního řádu
+
+Uvažujme rovnici $x_{n+1} = a\,x_n + b$ s konstantami $a, b \in \mathbb R$.
+Pro $a \neq 1$ má rovnice jediný **rovnovážný stav** $x^* = \dfrac{b}{1-a}$ a její řešení je
+
+$$
+x_n = a^n\,(x_0 - x^*) + x^* .
+$$
+
+Pro $a = 1$ je řešení $x_n = x_0 + n b$. Z explicitního tvaru je vidět:
+
+- je-li $|a| < 1$, platí $x_n \to x^*$ pro každé $x_0$ (rovnovážný stav je **globálně asymptoticky stabilní**),
+- je-li $|a| > 1$, odchylka od $x^*$ roste geometricky,
+- pro $a < 0$ se odchylka střídavě mění znaménko – řešení **osciluje** kolem $x^*$.
+
+## Homogenní rovnice druhého řádu
+
+Pro rovnici $x_{n+2} + p\,x_{n+1} + q\,x_n = 0$ hledáme řešení ve tvaru $x_n = \lambda^n$, což vede na
+**charakteristickou rovnici**
+
+$$
+\lambda^2 + p\,\lambda + q = 0 .
+$$
+
+| kořeny | obecné řešení |
+|---|---|
+| reálné $\lambda_1 \neq \lambda_2$ | $x_n = C_1 \lambda_1^n + C_2 \lambda_2^n$ |
+| dvojnásobný $\lambda$ | $x_n = (C_1 + C_2 n)\,\lambda^n$ |
+| komplexní $\rho\,e^{\pm i\varphi}$ | $x_n = \rho^n\,(C_1 \cos n\varphi + C_2 \sin n\varphi)$ |
+
+### Příklad: Fibonacciho posloupnost
+
+Rovnice $F_{n+2} = F_{n+1} + F_n$ má charakteristickou rovnici $\lambda^2 - \lambda - 1 = 0$ s kořeny
+$\varphi = \frac{1+\sqrt5}{2}$ a $\psi = \frac{1-\sqrt5}{2}$. Z počátečních podmínek $F_0 = 0$, $F_1 = 1$
+dostaneme **Binetův vzorec**
+
+$$
+F_n = \frac{\varphi^n - \psi^n}{\sqrt 5} .
+$$
+
+Protože $|\psi| < 1$, je $F_n$ pro velká $n$ nejbližší celé číslo k $\varphi^n / \sqrt 5$.
+
+## Stabilita
+
+Nulové řešení rovnice druhého řádu je asymptoticky stabilní, právě když oba kořeny charakteristické rovnice
+leží uvnitř jednotkového kruhu, $|\lambda_{1,2}| < 1$. Bez výpočtu kořenů to lze ověřit
+**Juryho (Schurovými–Cohnovými) podmínkami**
+
+$$
+|q| < 1 \qquad \text{a} \qquad |p| < 1 + q .
+$$
+
+## Úlohy
+
+**Úloha 1.** Vyřešte $x_{n+1} = 0{,}5\,x_n + 3$, $x_0 = 0$, a určete limitu.
+
+::: {.callout-tip collapse="true"}
+## Řešení
+$x^* = 3 / (1 - 0{,}5) = 6$, tedy $x_n = 6 - 6 \cdot 0{,}5^n \to 6$.
+:::
+
+**Úloha 2.** Vyřešte $x_{n+2} - 4x_{n+1} + 4x_n = 0$, $x_0 = 1$, $x_1 = 4$.
+
+::: {.callout-tip collapse="true"}
+## Řešení
+Charakteristická rovnice $(\lambda - 2)^2 = 0$ má dvojnásobný kořen $2$, takže $x_n = (C_1 + C_2 n)\,2^n$.
+Z podmínek $C_1 = 1$ a $2(1 + C_2) = 4$, tj. $C_2 = 1$. Výsledek: $x_n = (n + 1)\,2^n$.
+:::
+
+**Úloha 3.** Pro která $p$ je nulové řešení rovnice $x_{n+2} + p\,x_{n+1} + 0{,}5\,x_n = 0$ asymptoticky stabilní?
+
+::: {.callout-tip collapse="true"}
+## Řešení
+$q = 0{,}5$ splňuje $|q| < 1$; druhá podmínka dává $|p| < 1{,}5$.
+:::

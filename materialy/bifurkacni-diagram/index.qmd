@@ -1,0 +1,92 @@
+---
+title: "Bifurkační diagram a zdvojování periody"
+description: "Interaktivní bifurkační diagram logistického zobrazení se zoomem. Kaskáda zdvojení periody, Feigenbaumova konstanta a okna periodicity."
+image: nahled.png
+predmety: [M9BCF, M8230]
+temata: [Bifurkace, Periodické orbity, Chaos]
+typ: [Interaktivní, Výklad]
+cas: [Diskrétní]
+uroven: Pokročilá
+echo: false
+---
+
+## Kaskáda zdvojení periody
+
+Při $r = r_1 = 3$ ztrácí pevný bod logistického zobrazení stabilitu (multiplikátor prochází hodnotou $-1$)
+a vzniká stabilní cyklus periody 2 – **bifurkace zdvojení periody** (flip). Při dalším zvyšování $r$
+se perioda opakovaně zdvojuje v hodnotách $r_k$, které se hromadí v bodě $r_\infty \approx 3{,}569\,946$.
+Poměry vzdáleností konvergují k **Feigenbaumově konstantě**
+
+$$
+\delta = \lim_{k\to\infty} \frac{r_k - r_{k-1}}{r_{k+1} - r_k} \approx 4{,}669\,201 ,
+$$
+
+která je univerzální pro celou třídu unimodálních zobrazení.
+
+| $k$ | perioda | $r_k$ |
+|---|---|---|
+| 1 | 1 → 2 | $3$ |
+| 2 | 2 → 4 | $1 + \sqrt 6 \approx 3{,}449\,490$ |
+| 3 | 4 → 8 | $\approx 3{,}544\,090$ |
+| 4 | 8 → 16 | $\approx 3{,}564\,407$ |
+| $\infty$ | začátek chaosu | $\approx 3{,}569\,946$ |
+
+## Interaktivní diagram
+
+Pro každé $r$ necháme odeznít přechodový děj a poté vykreslíme 300 dalších iterací.
+Zúžením rozsahu $r$ můžete „zoomovat“ – zkuste interval $[3{,}84;\ 3{,}86]$ a uvidíte zmenšenou kopii celého diagramu
+uvnitř okna periody 3.
+
+::: {.interaktivni}
+
+```{ojs}
+viewof rmin = Inputs.range([2.5, 4], {value: 2.8, step: 0.001, label: "r od"})
+viewof rmax = Inputs.range([2.5, 4], {value: 4, step: 0.001, label: "r do"})
+viewof zvyraznit = Inputs.toggle({label: "vyznačit body rₖ", value: true})
+```
+
+```{ojs}
+bif = {
+  const W = Math.max(320, Math.min(1000, Math.round(width)));
+  const H = Math.round(W * 0.6);
+  const lo = Math.min(rmin, rmax - 0.001);
+  const hi = Math.max(rmax, lo + 0.001);
+  const grid = new Float64Array(W * H).fill(NaN);
+  for (let i = 0; i < W; i++) {
+    const r = lo + (hi - lo) * (i + 0.5) / W;
+    let x = 0.5;
+    for (let k = 0; k < 1000; k++) x = r * x * (1 - x);
+    for (let k = 0; k < 300; k++) {
+      x = r * x * (1 - x);
+      const idx = Math.min(H - 1, Math.floor((1 - x) * H)) * W + i;
+      grid[idx] = (grid[idx] || 0) + 1;
+    }
+  }
+  return {W, H, lo, hi, grid};
+}
+rk = [3, 1 + Math.sqrt(6), 3.544090, 3.564407, 3.569946, 1 + Math.sqrt(8)]
+```
+
+```{ojs}
+Plot.plot({
+  width: bif.W,
+  height: bif.H,
+  x: {domain: [bif.lo, bif.hi], label: "r"},
+  y: {domain: [0, 1], label: "x"},
+  color: {type: "log", scheme: "blues", domain: [1, 300]},
+  marks: [
+    Plot.raster(bif.grid, {width: bif.W, height: bif.H, x1: bif.lo, x2: bif.hi, y1: 1, y2: 0,
+                           fill: (d) => d, imageRendering: "pixelated"}),
+    zvyraznit ? Plot.ruleX(rk.filter((r) => r >= bif.lo && r <= bif.hi),
+                           {stroke: "#d6336c", strokeDasharray: "4,3"}) : null
+  ]
+})
+```
+
+:::
+
+## Otázky k zamyšlení
+
+1. Proč je v bodech $r_k$ multiplikátor příslušného cyklu roven $-1$?
+2. Okno periody 3 začíná v $r = 1 + \sqrt 8$. Jakou bifurkací cyklus periody 3 vzniká?
+3. Podle Šarkovského věty plyne z existence cyklu periody 3 existence cyklů všech period. Proč je přesto ve většině okna vidět jen perioda 3?

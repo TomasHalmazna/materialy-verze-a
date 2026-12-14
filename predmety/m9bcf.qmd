@@ -1,0 +1,37 @@
+---
+title: "M9BCF Teorie bifurkací, chaos a fraktály"
+subtitle: "Přírodovědecká fakulta MU · *doplnit semestr, rozsah a vyučující podle IS MU*"
+title-block-banner: true
+toc: true
+listing:
+  id: materialy-predmetu
+  contents: "../materialy/*/index.qmd"
+  template: ../_templates/katalog.ejs
+  sort: "title"
+  include:
+    predmety: "M9BCF"
+---
+
+## O předmětu
+
+Předmět ukazuje, jak se kvalitativní chování dynamických systémů mění se změnou parametrů (bifurkace),
+co je deterministický chaos a jak jej kvantifikovat, a jak souvisí chaotická dynamika s fraktálními množinami.
+Výklad pokrývá systémy se spojitým i diskrétním časem.
+
+*Ukázkový text – nahradit anotací z IS MU.*
+
+## Osnova
+
+| Týden | Obsah | Téma |
+|---|---|---|
+| 1 | Dynamické systémy se spojitým a diskrétním časem | [Pevné body a stabilita](../katalog.html?tema=Pevné%20body%20a%20stabilita) |
+| 2–4 | Lokální bifurkace: sedlo-uzel, transkritická, vidličková, Hopfova | [Bifurkace](../katalog.html?tema=Bifurkace) |
+| 5 | Zdvojování periody, Feigenbaumova univerzalita | [Periodické orbity](../katalog.html?tema=Periodické%20orbity) |
+| 6–7 | Chaos, citlivost na počáteční podmínky, Ljapunovovy exponenty | [Chaos](../katalog.html?tema=Chaos) |
+| 8–9 | Fraktály, soběpodobnost, fraktální dimenze | [Fraktály](../katalog.html?tema=Fraktály) |
+| 10–11 | Juliovy množiny a Mandelbrotova množina | [Komplexní dynamika](../katalog.html?tema=Komplexní%20dynamika) |
+
+## Materiály
+
+::: {#materialy-predmetu}
+:::

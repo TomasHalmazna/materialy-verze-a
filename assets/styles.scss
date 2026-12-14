@@ -1,0 +1,137 @@
+/*-- scss:defaults --*/
+$primary: #0b5394 !default;
+$font-size-root: 17px !default;
+
+/*-- scss:rules --*/
+
+// Úvodní banner
+.hero {
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, rgba($primary, 0.92), rgba(#d6336c, 0.85));
+  color: #fff;
+  h1, p { color: #fff; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 0; }
+  .lead { font-size: 1.15rem; max-width: 46rem; }
+  .btn { margin: 0.25rem 0.5rem 0 0; }
+}
+
+// Karty předmětů na úvodní stránce
+.course-card {
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.75rem;
+  .course-code { font-weight: 700; color: $primary; letter-spacing: 0.04em; }
+  h3 { margin-top: 0.25rem; font-size: 1.2rem; }
+  &.planned { opacity: 0.75; border-style: dashed; }
+}
+
+// Štítky (předmět, téma, typ, čas)
+.mm-chip {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  margin: 0 0.25rem 0.25rem 0;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+a.mm-chip:hover { filter: brightness(0.92); text-decoration: none; }
+.mm-predmet { background: rgba($primary, 0.15); border-color: rgba($primary, 0.45); font-weight: 600; }
+.mm-tema { background: rgba(#2a9d8f, 0.14); border-color: rgba(#2a9d8f, 0.4); }
+.mm-typ { background: rgba(#d6336c, 0.12); border-color: rgba(#d6336c, 0.4); }
+.mm-cas { background: rgba(#e9a23b, 0.15); border-color: rgba(#e9a23b, 0.45); }
+
+// Panel metadat na stránce materiálu (generuje filters/material-meta.lua)
+.material-meta {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.6rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  dl { margin: 0; display: grid; gap: 0.2rem; }
+  .mm-row { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; }
+  dt { font-weight: 600; font-size: 0.85rem; opacity: 0.8; }
+  dd { margin: 0; }
+  .mm-downloads { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgba(128, 128, 128, 0.25); }
+  .mm-downloads-label { font-weight: 600; font-size: 0.85rem; margin-right: 0.25rem; }
+  .mm-download { margin: 0.15rem 0.25rem 0.15rem 0; }
+}
+
+// Katalog s filtry
+.katalog-controls { margin-bottom: 1.25rem; }
+.katalog-search { margin-bottom: 0.75rem; }
+.katalog-facets { display: grid; gap: 0.5rem; }
+.katalog-facet {
+  border: 0; margin: 0; padding: 0;
+  legend { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.25rem; float: none; width: auto; }
+}
+.facet-btn {
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  margin: 0 0.3rem 0.35rem 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  .facet-count { opacity: 0.6; font-size: 0.75rem; }
+  &[aria-pressed="true"] { background: $primary; border-color: $primary; color: #fff; .facet-count { opacity: 0.85; } }
+  &:disabled { opacity: 0.35; cursor: default; }
+}
+.katalog-status { display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.85; }
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.mat-card {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: box-shadow 0.15s, transform 0.15s;
+  &:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); transform: translateY(-2px); }
+  &[hidden] { display: none; }
+}
+.mat-card-link { color: inherit; text-decoration: none; display: block; height: 100%; }
+.mat-card-link:hover { color: inherit; }
+.mat-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.mat-card-body { padding: 0.8rem 1rem 1rem; }
+.mat-card-title { font-size: 1.05rem; margin: 0.35rem 0; }
+.mat-card-desc { font-size: 0.9rem; opacity: 0.85; margin-bottom: 0.5rem; }
+
+// Stránka témat
+.tema-matice {
+  th[scope="row"] { font-weight: 500; }
+  .tema-pocet { font-weight: 700; display: inline-block; min-width: 2rem; border-radius: 0.4rem; background: rgba($primary, 0.15); text-decoration: none; }
+}
+.tema-sekce { margin-top: 2rem; }
+.tema-vse { font-size: 0.85rem; font-weight: 400; margin-left: 0.5rem; }
+.tema-seznam li { margin-bottom: 0.35rem; }
+
+// Interaktivní ukázky
+.interaktivni {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  form { margin-bottom: 0.25rem; }
+}
+.ojs-info { font-variant-numeric: tabular-nums; }
+// Dlouhé rovnice na mobilu scrollují samostatně, ne celá stránka
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
+// Dva grafy vedle sebe, na úzkém displeji pod sebou
+.ojs-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  > svg, > figure { max-width: 100%; height: auto; }
+}
+
+@media (max-width: 576px) {
+  .hero { padding: 1.5rem 1.1rem; }
+  .material-meta .mm-row { grid-template-columns: 1fr; }
+}

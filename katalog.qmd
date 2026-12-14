@@ -1,0 +1,17 @@
+---
+title: "Všechny materiály"
+description: "Katalog všech studijních materiálů. Filtry lze libovolně kombinovat a odkaz na filtrovaný výběr sdílet."
+toc: false
+page-layout: full
+listing:
+  id: katalog
+  contents: "materialy/*/index.qmd"
+  template: _templates/katalog.ejs
+  sort: "title"
+---
+
+V rámci jedné skupiny filtrů se hledá *kterýkoliv* ze zvolených štítků, mezi skupinami musí platit *všechny*.
+Adresa stránky se s filtry mění, takže lze odkaz na výběr vložit třeba do IS MU nebo do e-mailu studujícím.
+
+::: {#katalog}
+:::

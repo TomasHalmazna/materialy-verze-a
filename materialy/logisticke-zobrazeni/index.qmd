@@ -1,0 +1,101 @@
+---
+title: "Logistické zobrazení a pavučinový diagram"
+description: "Interaktivní průzkum iterací logistického zobrazení: pevné body, jejich stabilita, cykly a cesta k chaosu."
+image: nahled.png
+predmety: [M8230, M9BCF]
+temata: [Diferenční rovnice, Pevné body a stabilita, Periodické orbity]
+typ: [Interaktivní, Výklad]
+cas: [Diskrétní]
+uroven: Základní
+echo: false
+---
+
+## Model
+
+Logistické zobrazení je nejjednodušší nelineární model populace v diskrétním čase:
+
+$$
+x_{n+1} = f_r(x_n) = r\,x_n\,(1 - x_n), \qquad x_n \in [0, 1],\; r \in [0, 4].
+$$
+
+**Pevné body** splňují $f_r(x^*) = x^*$, tedy $x^* = 0$ a pro $r > 1$ také $x^* = 1 - 1/r$.
+Pevný bod je (hyperbolicky) **stabilní**, pokud pro **multiplikátor** platí $|f_r'(x^*)| < 1$.
+Protože $f_r'(x) = r(1 - 2x)$, dostáváme $f_r'(0) = r$ a $f_r'(1 - 1/r) = 2 - r$.
+Netriviální pevný bod je tedy stabilní právě pro $1 < r < 3$.
+
+## Vyzkoušejte
+
+Pavučinový (cobweb) diagram znázorňuje iterace graficky: z bodu $x_n$ jdeme svisle ke grafu $f_r$
+a pak vodorovně k diagonále $y = x$, čímž získáme $x_{n+1}$.
+
+::: {.interaktivni}
+
+```{ojs}
+viewof r = Inputs.range([0, 4], {value: 2.8, step: 0.01, label: "parametr r"})
+viewof x0 = Inputs.range([0, 1], {value: 0.1, step: 0.01, label: "počáteční x₀"})
+viewof N = Inputs.range([1, 200], {value: 40, step: 1, label: "počet iterací"})
+```
+
+```{ojs}
+f = (x) => r * x * (1 - x)
+orbit = {
+  const xs = [x0];
+  for (let i = 0; i < N; i++) xs.push(f(xs[i]));
+  return xs;
+}
+cobweb = {
+  const pts = [{x: orbit[0], y: 0}];
+  for (let i = 0; i < N; i++) {
+    pts.push({x: orbit[i], y: orbit[i + 1]});
+    pts.push({x: orbit[i + 1], y: orbit[i + 1]});
+  }
+  return pts;
+}
+pevneBody = [{x: 0, m: r}, ...(r > 1 ? [{x: 1 - 1 / r, m: 2 - r}] : [])]
+  .map((p) => ({...p, stabilni: Math.abs(p.m) < 1}))
+panelW = width >= 640 ? Math.floor((width - 16) / 2) : width
+```
+
+```{ojs}
+{
+  const graf = Plot.plot({
+    width: panelW, height: panelW,
+    x: {domain: [0, 1], label: "xₙ"},
+    y: {domain: [0, 1], label: "xₙ₊₁"},
+    marks: [
+      Plot.line([[0, 0], [1, 1]], {stroke: "currentColor", strokeOpacity: 0.4}),
+      Plot.line(d3.range(0, 1.0001, 0.005), {x: (x) => x, y: f, stroke: "#0b5394", strokeWidth: 2.5}),
+      Plot.line(cobweb, {x: "x", y: "y", stroke: "#d6336c", strokeWidth: 1}),
+      Plot.dot(pevneBody, {x: "x", y: "x", r: 6, stroke: "#2a9d8f", strokeWidth: 2,
+                           fill: (d) => d.stabilni ? "#2a9d8f" : "white"})
+    ]
+  });
+  const casovaRada = Plot.plot({
+    width: panelW, height: panelW,
+    x: {label: "n"},
+    y: {domain: [0, 1], label: "xₙ"},
+    marks: [
+      Plot.line(orbit, {x: (_, i) => i, y: (d) => d, stroke: "#0b5394"}),
+      Plot.dot(orbit, {x: (_, i) => i, y: (d) => d, fill: "#0b5394", r: 2.5})
+    ]
+  });
+  return html`<div class="ojs-pair">${graf}${casovaRada}</div>`;
+}
+```
+
+```{ojs}
+html`<div class="ojs-info">${pevneBody.map((p) => html`<div>
+  pevný bod x* = ${p.x.toFixed(4)}, multiplikátor f′(x*) = ${p.m.toFixed(3)} →
+  <strong>${p.stabilni ? "stabilní" : "nestabilní"}</strong></div>`)}</div>`
+```
+
+:::
+
+## Co pozorovat
+
+1. Pro $1 < r < 3$ konvergují iterace k $x^* = 1 - 1/r$. Kdy monotonně a kdy s oscilacemi? (Souvisí se znaménkem $f_r'(x^*)$.)
+2. Nastavte $r = 3{,}2$. Iterace se ustálí na **cyklu periody 2** – v pavučinovém diagramu vznikne obdélník.
+3. Pro $r = 3{,}5$ najdete cyklus periody 4, pro $r = 3{,}83$ cyklus periody 3.
+4. Pro $r = 4$ se trajektorie chová chaoticky. Změňte $x_0$ o $0{,}01$ a porovnejte časové řady.
+
+Pokračování: [Bifurkační diagram a zdvojování periody](../bifurkacni-diagram/index.qmd).

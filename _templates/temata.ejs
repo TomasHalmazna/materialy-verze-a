@@ -1,0 +1,53 @@
+```{=html}
+<%
+  const asList = (v) => v == null ? [] : (Array.isArray(v) ? v : [v]).map(String);
+  const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const cz = (a, b) => a.localeCompare(b, "cs");
+  const byTopic = {};
+  const courses = new Set();
+  for (const item of items) {
+    asList(item.predmety).forEach((p) => courses.add(p));
+    for (const t of asList(item.temata)) (byTopic[t] ||= []).push(item);
+  }
+  const topics = Object.keys(byTopic).sort(cz);
+  const courseList = [...courses].sort(cz);
+  const katalog = (params) => "katalog.html?" + params.map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+%>
+<p class="lead">Témata jsou společná pro všechny předměty. Matice ukazuje, kolik materiálů ke každému tématu
+nabízí jednotlivé předměty – kliknutím na číslo otevřete katalog s odpovídajícím filtrem.</p>
+
+<div class="table-responsive">
+<table class="table table-sm tema-matice">
+  <thead>
+    <tr><th scope="col">Téma</th><% for (const c of courseList) { %><th scope="col" class="text-center"><%= c %></th><% } %></tr>
+  </thead>
+  <tbody>
+  <% for (const t of topics) { %>
+    <tr>
+      <th scope="row"><a href="#<%= slug(t) %>"><%= t %></a></th>
+      <% for (const c of courseList) {
+           const n = byTopic[t].filter((i) => asList(i.predmety).includes(c)).length; %>
+        <td class="text-center"><% if (n) { %><a class="tema-pocet" href="<%- katalog([["tema", t], ["predmet", c]]) %>"><%= n %></a><% } else { %><span class="text-muted">·</span><% } %></td>
+      <% } %>
+    </tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
+
+<% for (const t of topics) { %>
+<section class="tema-sekce" id="<%= slug(t) %>">
+  <h2 class="anchored"><%= t %> <a class="tema-vse" href="<%- katalog([["tema", t]]) %>">otevřít v katalogu →</a></h2>
+  <ul class="tema-seznam">
+  <% for (const item of byTopic[t].sort((a, b) => cz(a.title, b.title))) { %>
+    <li>
+      <a href="<%- item.path %>"><%= item.title %></a>
+      <% for (const p of asList(item.predmety)) { %><span class="mm-chip mm-predmet"><%= p %></span><% } %>
+      <% for (const c of asList(item.cas)) { %><span class="mm-chip mm-cas">čas: <%= c.toLowerCase() %></span><% } %>
+      <% for (const ty of asList(item.typ)) { %><span class="mm-chip mm-typ"><%= ty %></span><% } %>
+    </li>
+  <% } %>
+  </ul>
+</section>
+<% } %>
+```

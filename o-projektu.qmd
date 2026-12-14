@@ -1,0 +1,32 @@
+---
+title: "O projektu"
+toc: true
+---
+
+## Cíl
+
+Repozitář shromažďuje inovované studijní materiály k předmětům
+**M8230 Diskrétní deterministické modely** a **M9BCF Teorie bifurkací, chaos a fraktály**
+a je připraven na rozšíření o další předměty (např. o spojitých deterministických modelech).
+Inspirací je [MIT OpenCourseWare](https://ocw.mit.edu/): materiály jsou veřejně dostupné,
+roztříděné podle předmětů i podle témat a volně použitelné.
+
+## Podpora
+
+Materiály vznikly s podporou grantu **CERPEK – Centra rozvoje pedagogických kompetencí
+Masarykovy univerzity** na inovaci výuky. *(Doplnit číslo/název grantu a povinnou formulaci poděkování.)*
+
+## Autoři
+
+*(Doplnit autory a kontakty.)*
+
+## Licence
+
+- Výukové materiály (texty, obrázky, PDF, notebooky): **CC BY 4.0** – *návrh, nutno potvrdit.*
+- Zdrojový kód webu a interaktivních ukázek: **MIT** – *návrh, nutno potvrdit.*
+
+## Jak přispět
+
+Každý materiál je jedna složka v `materialy/` se souborem `index.qmd`. Jeho hlavička (YAML) určuje,
+ke kterému předmětu a tématu materiál patří – katalog, stránky předmětů i přehled témat se z ní
+generují automaticky. Podrobný návod je v souboru `README.md` v repozitáři.

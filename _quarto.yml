@@ -1,0 +1,60 @@
+project:
+  type: website
+  output-dir: _site
+  # Notebooky (.ipynb) se nerenderují jako samostatné stránky – vkládají se
+  # do stránek materiálů přes {{< embed >}}. Soubory uvedené v `ke-stazeni`
+  # Quarto najde podle odkazů a zkopíruje do výstupu automaticky.
+  render:
+    - "*.qmd"
+    - "predmety/*.qmd"
+    - "materialy/*/index.qmd"
+
+lang: cs
+
+website:
+  title: "Dynamika & chaos"
+  description: "Otevřené studijní materiály k deterministickým modelům, bifurkacím, chaosu a fraktálům."
+  site-url: https://tomashalmazna.github.io/materialy-verze-a/
+  favicon: assets/favicon.svg
+  search:
+    location: navbar
+    type: overlay
+  page-navigation: false
+  back-to-top-navigation: true
+  navbar:
+    logo: assets/favicon.svg
+    left:
+      - href: index.qmd
+        text: Domů
+      - text: Předměty
+        menu:
+          - href: predmety/m8230.qmd
+            text: "M8230 Diskrétní deterministické modely"
+          - href: predmety/m9bcf.qmd
+            text: "M9BCF Teorie bifurkací, chaos a fraktály"
+          - text: "---"
+          - href: predmety/spojite-modely.qmd
+            text: "Spojité deterministické modely (připravuje se)"
+      - href: temata.qmd
+        text: Témata
+      - href: katalog.qmd
+        text: Všechny materiály
+      - href: o-projektu.qmd
+        text: O projektu
+  page-footer:
+    left: "Obsah: CC BY 4.0 (návrh) · Kód: MIT"
+    right: "Vzniklo s podporou grantu CERPEK MU"
+
+filters:
+  - filters/material-meta.lua
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/styles.scss]
+      dark: [darkly, assets/styles.scss]
+    toc: true
+    toc-title: "Na této stránce"
+    html-math-method: katex
+    smooth-scroll: true
+    link-external-newwindow: true

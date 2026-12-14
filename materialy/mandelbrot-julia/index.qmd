@@ -1,0 +1,89 @@
+---
+title: "Mandelbrotova a Juliovy množiny"
+description: "Interaktivní průzkumník: zvolte parametr c v Mandelbrotově množině a sledujte, jak se mění tvar příslušné Juliovy množiny."
+image: nahled.png
+predmety: [M9BCF]
+temata: [Fraktály, Komplexní dynamika]
+typ: [Interaktivní, Výklad]
+cas: [Diskrétní]
+uroven: Pokročilá
+echo: false
+---
+
+## Definice
+
+Pro komplexní parametr $c$ uvažujme zobrazení $f_c(z) = z^2 + c$.
+
+- **Vyplněná Juliova množina** $K_c$ je množina počátečních bodů $z_0$, jejichž trajektorie zůstává omezená;
+  **Juliova množina** $J_c = \partial K_c$ je její hranice.
+- **Mandelbrotova množina** $M$ je množina parametrů $c$, pro které trajektorie kritického bodu $z_0 = 0$ zůstává omezená.
+
+Platí **dichotomie**: je-li $c \in M$, je $J_c$ souvislá; je-li $c \notin M$, je $J_c$ totálně nesouvislá (Cantorův prach).
+V obou případech se používá kritérium úniku: jakmile $|z_n| > 2$, trajektorie utíká do nekonečna.
+
+## Průzkumník
+
+Červený bod v levém obrázku je zvolený parametr $c$. Barva udává, po kolika iteracích bod „unikl“.
+
+::: {.interaktivni}
+
+```{ojs}
+viewof cre = Inputs.range([-2, 0.6], {value: -0.123, step: 0.001, label: "Re c"})
+viewof cim = Inputs.range([-1.2, 1.2], {value: 0.745, step: 0.001, label: "Im c"})
+viewof maxIter = Inputs.range([20, 300], {value: 100, step: 10, label: "max. iterací"})
+```
+
+```{ojs}
+unik = (zr, zi, cr, ci) => {
+  let k = 0;
+  while (k < maxIter && zr * zr + zi * zi <= 4) {
+    const t = zr * zr - zi * zi + cr;
+    zi = 2 * zr * zi + ci;
+    zr = t;
+    k++;
+  }
+  return k === maxIter ? NaN : k + 1;
+}
+sirka = width >= 640 ? Math.floor((width - 16) / 2) : width
+```
+
+```{ojs}
+{
+  const barvy = {type: "log", scheme: "blues", domain: [1, maxIter]};
+  const mandelbrot = Plot.plot({
+    width: sirka, height: Math.round(sirka * 0.9), color: barvy,
+    x: {domain: [-2.2, 0.8], label: "Re c"}, y: {domain: [-1.35, 1.35], label: "Im c"},
+    marks: [
+      Plot.frame({fill: "#111"}),
+      Plot.raster({x1: -2.2, x2: 0.8, y1: -1.35, y2: 1.35, pixelSize: 2,
+                   fill: (x, y) => unik(0, 0, x, y)}),
+      Plot.dot([[cre, cim]], {r: 6, fill: "#d6336c", stroke: "white", strokeWidth: 2})
+    ]
+  });
+  const julia = Plot.plot({
+    width: sirka, height: Math.round(sirka * 0.9), color: barvy,
+    x: {domain: [-1.7, 1.7], label: "Re z₀"}, y: {domain: [-1.53, 1.53], label: "Im z₀"},
+    marks: [
+      Plot.frame({fill: "#111"}),
+      Plot.raster({x1: -1.7, x2: 1.7, y1: -1.53, y2: 1.53, pixelSize: 2,
+                   fill: (x, y) => unik(x, y, cre, cim)})
+    ]
+  });
+  return html`<div class="ojs-pair">${mandelbrot}${julia}</div>`;
+}
+```
+
+```{ojs}
+html`<div class="ojs-info">c = ${cre.toFixed(3)} ${cim < 0 ? "−" : "+"} ${Math.abs(cim).toFixed(3)} i →
+${Number.isNaN(unik(0, 0, cre, cim)) ? "c pravděpodobně leží v M, Juliova množina je souvislá"
+  : "c neleží v M, Juliova množina je totálně nesouvislá"}</div>`
+```
+
+:::
+
+## Tipy
+
+- $c = 0$: $J_c$ je jednotková kružnice.
+- $c = -1$: „bazilika“ – kritický bod leží na cyklu periody 2.
+- $c \approx -0{,}123 + 0{,}745\,i$: Douadyho králík.
+- $c = 0{,}3$: parametr těsně vně $M$ – Cantorův prach.

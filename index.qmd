@@ -1,0 +1,75 @@
+---
+title: "Dynamika & chaos"
+pagetitle: "Dynamika & chaos – otevřené studijní materiály"
+title-block-style: none
+toc: false
+page-layout: full
+listing:
+  - id: temata-chips
+    contents: "materialy/*/index.qmd"
+    template: _templates/tema-chips.ejs
+  - id: interaktivni
+    contents: "materialy/*/index.qmd"
+    type: grid
+    grid-columns: 3
+    sort: "title"
+    include:
+      typ: "Interaktivní"
+    fields: [image, title, description]
+    image-height: 160px
+---
+
+::: {.hero}
+# Dynamika & chaos
+
+[Otevřené studijní materiály k deterministickým modelům, bifurkacím, chaosu a fraktálům.
+Výklady, sbírky příkladů, Jupyter notebooky a interaktivní vizualizace přímo v prohlížeči.]{.lead}
+
+[Procházet materiály](katalog.qmd){.btn .btn-light .btn-lg} [Témata napříč předměty](temata.qmd){.btn .btn-outline-light .btn-lg}
+:::
+
+## Předměty
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+::: {.course-card}
+[M8230]{.course-code}
+
+### [Diskrétní deterministické modely](predmety/m8230.qmd)
+
+Diferenční rovnice, maticové a populační modely, stabilita pevných bodů a první kroky k chaosu.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.course-card}
+[M9BCF]{.course-code}
+
+### [Teorie bifurkací, chaos a fraktály](predmety/m9bcf.qmd)
+
+Lokální bifurkace, zdvojování periody, Ljapunovovy exponenty, podivné atraktory a fraktální dimenze.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.course-card .planned}
+[připravuje se]{.course-code}
+
+### [Spojité deterministické modely](predmety/spojite-modely.qmd)
+
+Obyčejné diferenciální rovnice jako modely. Řada témat je společná s diskrétními modely – liší se jen to, jak měříme čas.
+:::
+:::
+
+:::
+
+## Procházet podle tématu
+
+::: {#temata-chips}
+:::
+
+## Interaktivní ukázky
+
+::: {#interaktivni}
+:::

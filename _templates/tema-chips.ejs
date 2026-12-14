@@ -1,0 +1,13 @@
+```{=html}
+<%
+  const asList = (v) => v == null ? [] : (Array.isArray(v) ? v : [v]).map(String);
+  const counts = {};
+  for (const item of items) for (const t of asList(item.temata)) counts[t] = (counts[t] || 0) + 1;
+  const topics = Object.keys(counts).sort((a, b) => a.localeCompare(b, "cs"));
+%>
+<div class="tema-chips">
+<% for (const t of topics) { %>
+  <a class="mm-chip mm-tema" style="font-size:0.95rem" href="katalog.html?tema=<%- encodeURIComponent(t) %>"><%= t %> <span class="text-muted">(<%= counts[t] %>)</span></a>
+<% } %>
+</div>
+```

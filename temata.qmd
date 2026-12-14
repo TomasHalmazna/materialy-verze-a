@@ -1,0 +1,12 @@
+---
+title: "Témata napříč předměty"
+description: "Stejné téma se často učí ve více předmětech – jednou v diskrétním, jindy ve spojitém čase."
+toc: false
+listing:
+  id: temata
+  contents: "materialy/*/index.qmd"
+  template: _templates/temata.ejs
+---
+
+::: {#temata}
+:::

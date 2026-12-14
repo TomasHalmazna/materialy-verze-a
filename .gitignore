@@ -1,0 +1,7 @@
+/_site/
+/.quarto/
+*_files/
+*.out.ipynb
+**/*.quarto_ipynb
+.ipynb_checkpoints/
+__pycache__/

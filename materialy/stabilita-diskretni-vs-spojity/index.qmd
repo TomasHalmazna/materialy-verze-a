@@ -1,0 +1,83 @@
+---
+title: "Stabilita rovnováhy: diskrétní vs. spojitý čas"
+description: "Srovnání podmínek stability a typů bifurkací pro diferenční a diferenciální rovnice. Interaktivně: jak Eulerova metoda s velkým krokem změní stabilní logistickou rovnici v chaotické zobrazení."
+image: nahled.png
+predmety: [M8230, M9BCF, Spojité modely]
+temata: [Pevné body a stabilita, Bifurkace, Chaos]
+typ: [Výklad, Interaktivní]
+cas: [Diskrétní, Spojitý]
+uroven: Základní
+echo: false
+---
+
+## Stejné otázky, jiné odpovědi
+
+Rovnovážný stav (pevný bod) a jeho stabilita jsou pojmy společné pro modely v diskrétním i spojitém čase.
+Liší se ale podmínky, protože v diskrétním čase rozhoduje **násobení** odchylky v každém kroku,
+kdežto ve spojitém čase **rychlost** její změny.
+
+| | diskrétní čas: $x_{n+1} = f(x_n)$ | spojitý čas: $\dot x = g(x)$ |
+|---|---|---|
+| rovnováha | $f(x^*) = x^*$ | $g(x^*) = 0$ |
+| linearizace | $\xi_{n+1} = f'(x^*)\,\xi_n$ | $\dot \xi = g'(x^*)\,\xi$ |
+| stabilita (1D) | $\lvert f'(x^*) \rvert < 1$ | $g'(x^*) < 0$ |
+| stabilita (soustavy) | vlastní čísla uvnitř jednotkového kruhu | vlastní čísla v levé polorovině |
+| sedlo-uzel | multiplikátor $+1$ | vlastní číslo $0$ |
+| zdvojení periody | multiplikátor $-1$ | *(v 1D nemá obdobu)* |
+| Neimarkova–Sackerova / Hopfova | dvojice multiplikátorů na jednotkové kružnici | dvojice vlastních čísel na imaginární ose |
+| chaos | možný už v dimenzi 1 | vyžaduje dimenzi alespoň 3 |
+
+## Most mezi oběma světy: Eulerova metoda
+
+Logistickou diferenciální rovnici $\dot x = x(1 - x)$ diskretizujeme Eulerovou metodou s krokem $h$:
+
+$$
+x_{n+1} = x_n + h\,x_n(1 - x_n) =: f_h(x_n).
+$$
+
+Pro rovnováhu $x^* = 1$ je $g'(1) = -1 < 0$ (spojitý model je stabilní), ale $f_h'(1) = 1 - h$.
+Diskrétní model je tedy stabilní jen pro $0 < h < 2$ a pro větší $h$ prochází stejnou kaskádou zdvojení periody
+jako logistické zobrazení (substitucí $y = \frac{h}{1+h}\,x$ dostaneme přesně $y_{n+1} = (1+h)\,y_n (1 - y_n)$).
+
+::: {.interaktivni}
+
+```{ojs}
+viewof h = Inputs.range([0.05, 2.9], {value: 0.5, step: 0.01, label: "krok h"})
+```
+
+```{ojs}
+presne = d3.range(0, 30.01, 0.05).map((t) => ({t, x: 1 / (1 + 9 * Math.exp(-t))}))
+euler = {
+  const pts = [{t: 0, x: 0.1}];
+  while (pts.at(-1).t < 30) {
+    const {t, x} = pts.at(-1);
+    pts.push({t: t + h, x: x + h * x * (1 - x)});
+  }
+  return pts;
+}
+```
+
+```{ojs}
+Plot.plot({
+  width,
+  height: Math.min(380, width * 0.6),
+  x: {label: "čas t", domain: [0, 30]},
+  y: {label: "x", domain: [0, d3.max([1.4, ...euler.map((d) => d.x)])]},
+  color: {legend: true, domain: ["přesné řešení ODR", "Eulerova metoda"], range: ["#0b5394", "#d6336c"]},
+  marks: [
+    Plot.ruleY([1], {stroke: "currentColor", strokeOpacity: 0.3}),
+    Plot.line(presne, {x: "t", y: "x", stroke: () => "přesné řešení ODR", strokeWidth: 2.5}),
+    Plot.line(euler, {x: "t", y: "x", stroke: () => "Eulerova metoda", strokeDasharray: "3,3"}),
+    Plot.dot(euler, {x: "t", y: "x", fill: () => "Eulerova metoda", r: 3})
+  ]
+})
+```
+
+```{ojs}
+html`<div class="ojs-info">f′ₕ(1) = 1 − h = <strong>${(1 - h).toFixed(2)}</strong> →
+${h < 1 ? "monotónní konvergence" : h < 2 ? "konvergence s oscilacemi" : h < 2.449 ? "stabilní cyklus periody 2" : "zdvojování periody a chaos"}</div>`
+```
+
+:::
+
+Hranice $h = 2{,}449$ odpovídá $r = 1 + h = 1 + \sqrt 6$, kde se u logistického zobrazení zdvojuje cyklus periody 2.
